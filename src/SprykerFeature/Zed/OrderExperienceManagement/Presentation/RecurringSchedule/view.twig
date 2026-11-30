@@ -20,21 +20,26 @@
                 { label: 'Order Price Tolerance', value: orderPriceToleranceValue, qa: 'order-tolerance' },
                 { label: 'Next Trigger Date', value: recurringSchedule.nextTriggerDate, qa: 'next-trigger-date' },
             ] %}
-
-            <dl class="dl-horizontal">
-                {% for row in detailRows %}
-                    <dt>{{ row.label | trans }}</dt>
-                    <dd data-qa="recurring-schedule-view-{{ row.qa }}">{{ row.value }}</dd>
-                {% endfor %}
-                {% if idSourceSalesOrder %}
-                    <dt>{{ 'Original Order' | trans }}</dt>
-                    <dd data-qa="recurring-schedule-view-original-order">
+            
+            {% for row in detailRows %}
+                <dl class="row mb-0">
+                    <dt class="col-2">{{ row.label | trans }}</dt>
+                    <dd class="col-10 mb-0" data-qa="recurring-schedule-view-{{ row.qa }}">{{ row.value }}</dd>
+                </dl>
+                {% if not loop.last or idSourceSalesOrder %}
+                    <hr class="hr-line-dashed">
+                {% endif %}
+            {% endfor %}
+            {% if idSourceSalesOrder %}
+                <dl class="row mb-0">
+                    <dt class="col-2">{{ 'Original Order' | trans }}</dt>
+                    <dd class="col-10 mb-0" data-qa="recurring-schedule-view-original-order">
                         <a href="{{ url('/sales/detail', {'id-sales-order': idSourceSalesOrder}) }}">
                             {{ sourceOrderReference ?: idSourceSalesOrder }}
                         </a>
                     </dd>
-                {% endif %}
-            </dl>
+                </dl>
+            {% endif %}
         {% endblock %}
     {% endembed %}
 
